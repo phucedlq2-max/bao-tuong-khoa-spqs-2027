@@ -13,7 +13,7 @@ const categories = [
 ];
 const $ = s => document.querySelector(s);
 const config = window.APP_CONFIG || {};
-let supabase = null;
+let supabaseClient = null;
 let articles = [];
 let favorites = JSON.parse(localStorage.getItem("spqs_favorites") || "[]");
 const demo = [
@@ -43,8 +43,8 @@ function renderArticles(list=articles){
 async function loadArticles(){
  if(config.SUPABASE_URL?.includes("YOUR-PROJECT") || !window.supabase){articles=demo;renderArticles();return;}
  try{
-  supabase=window.supabase.createClient(config.SUPABASE_URL,config.SUPABASE_ANON_KEY);
-  const {data,error}=await supabase.from("articles").select("*").eq("published",true).order("created_at",{ascending:false});
+  supabaseClient=window.supabase.createClient(config.SUPABASE_URL,config.SUPABASE_ANON_KEY);
+  const {data,error}=await supabaseClient.from("articles").select("*").eq("published",true).order("created_at",{ascending:false});
   if(error) throw error; articles=data||[]; renderArticles();
  }catch(e){console.warn(e);articles=demo;renderArticles();}
 }
