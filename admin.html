@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07532e"><title>Quản trị – Báo tường Khoa SPQS</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"></head>
+<body class="admin-body">
+<header class="admin-top"><a href="index.html">← Trang báo</a><strong>QUẢN TRỊ BAN BIÊN TẬP</strong><span>KHOA SPQS</span></header>
+<main class="admin-main">
+<section class="admin-intro"><p class="eyebrow">KHU VỰC NỘI BỘ</p><h1>Quản lý nội dung báo tường</h1><p>Đăng nhập bằng tài khoản Ban Biên tập để thêm, sửa, xóa và xuất bản bài viết.</p></section>
+<section id="setupNotice" class="notice" hidden><strong>Chưa kết nối cơ sở dữ liệu.</strong><p>Điền Supabase URL và anon key trong tệp <code>config.js</code>, sau đó chạy lệnh SQL trong tệp <code>supabase/schema.sql</code>. Xem hướng dẫn trong README.</p></section>
+<section id="loginPanel" class="panel">
+<h2>Đăng nhập quản trị</h2><form id="loginForm"><label>Email<input type="email" id="email" required autocomplete="username"></label><label>Mật khẩu<input type="password" id="password" required autocomplete="current-password"></label><button class="primary-btn">Đăng nhập</button><p id="loginMessage" class="message"></p></form>
+</section>
+<section id="dashboard" hidden>
+<div class="admin-toolbar"><div><h2>Danh sách bài viết</h2><p id="userLabel"></p></div><div><button id="newArticle" class="primary-btn">＋ Thêm bài viết</button><button id="logout" class="secondary-btn">Đăng xuất</button></div></div>
+<div id="editorPanel" class="panel" hidden><h2 id="editorTitle">Thêm bài viết</h2><form id="articleForm">
+<input type="hidden" id="articleId">
+<label>Tiêu đề<input id="title" maxlength="180" required></label>
+<label>Chuyên mục<select id="category" required></select></label>
+<label>Mô tả ngắn<textarea id="excerpt" rows="2" maxlength="350"></textarea></label>
+<label>Nội dung bài viết</label>
+<div class="editor-toolbar">
+<button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-cmd="underline"><u>U</u></button>
+<button type="button" data-block="h2">Tiêu đề</button><button type="button" data-block="p">Đoạn văn</button><button type="button" data-cmd="insertUnorderedList">• Danh sách</button><button type="button" data-cmd="insertOrderedList">1. Danh sách</button><button type="button" id="insertQuote">Trích dẫn</button>
+<label class="upload-tool">＋ Ảnh trong bài<input type="file" id="inlineImage" accept="image/*"></label></div>
+<div id="content" class="rich-editor" contenteditable="true" data-placeholder="Soạn nội dung bài viết tại đây…" aria-label="Nội dung bài viết"></div>
+<label>Ảnh bìa (URL)<input id="cover" type="url" placeholder="https://…"></label>
+<label class="upload-line">Tải ảnh bìa từ thiết bị<input type="file" id="coverUpload" accept="image/*"></label>
+<label>Âm thanh thuyết minh bài viết (URL)<input id="audioUrl" type="url" placeholder="https://…/thuyet-minh.mp3"></label>
+<label>Tên bản thu âm<input id="audioTitle" maxlength="120" placeholder="Ví dụ: Thuyết minh – Xã luận Xuân 2027"></label>
+<label class="upload-line">Tải tệp âm thanh từ thiết bị (MP3, M4A, WAV, OGG)<input type="file" id="audioUpload" accept="audio/*"></label>
+<p class="field-help">Người đọc nhấn Play để nghe phần thuyết minh trong khi theo dõi nội dung bài viết.</p>
+<label class="check-label"><input id="published" type="checkbox"> Xuất bản công khai</label>
+<div class="form-actions"><button class="primary-btn">Lưu bài viết</button><button type="button" id="cancelEdit" class="secondary-btn">Hủy</button></div><p id="saveMessage" class="message"></p>
+</form></div>
+<div id="adminArticles" class="admin-articles"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script>
+</body></html>

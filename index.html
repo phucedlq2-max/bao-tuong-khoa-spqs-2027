@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07532e">
+  <meta name="description" content="Báo tường điện tử Khoa SPQS – Mừng Đảng, mừng Xuân Đinh Mùi 2027">
+  <title>Báo tường điện tử – Khoa SPQS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menuToggle" aria-label="Mở danh mục">☰</button>
+    <a class="brand" href="#home">BÁO TƯỜNG ĐIỆN TỬ <small>KHOA SPQS</small></a>
+    <button class="icon-btn" id="searchToggle" aria-label="Tìm kiếm">⌕</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <img id="heroBanner" src="assets/banner-xuan-2027.jpg" alt="Kỷ nguyên mới – Số báo đặc biệt, mừng Đảng mừng Xuân Đinh Mùi 2027">
+      <div class="hero-fallback" id="heroFallback">
+        <div class="hero-kicker">KHOA SPQS • SỐ BÁO ĐẶC BIỆT</div>
+        <h1>Kỷ Nguyên Mới</h1>
+        <p>MỪNG ĐẢNG – MỪNG XUÂN ĐINH MÙI 2027</p>
+        <span>97 năm Ngày thành lập Đảng Cộng sản Việt Nam</span>
+      </div>
+    </section>
+
+    <section class="welcome section-wrap">
+      <p class="eyebrow">XUÂN ĐINH MÙI 2027</p>
+      <h2>Xuân mới – Niềm tin mới – Khát vọng mới</h2>
+      <p>Không gian văn hóa, sáng tạo và tri ân của cán bộ, giảng viên, học viên Khoa Sư phạm Quân sự.</p>
+    </section>
+
+    <section class="section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">KHÁM PHÁ NỘI DUNG</p><h2>Các chuyên mục</h2></div>
+        <button class="text-btn" id="allCategories">Xem tất cả</button>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="featured section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">ĐỌC VÀ CẢM NHẬN</p><h2>Bài viết mới</h2></div>
+        <span class="live-dot">CẬP NHẬT</span>
+      </div>
+      <div id="articleList" class="article-list">
+        <div class="empty-state">Đang tải nội dung…</div>
+      </div>
+    </section>
+
+    <section class="editorial-note section-wrap">
+      <div class="note-mark">✦</div>
+      <p class="eyebrow">LỜI NGỎ</p>
+      <h2>Mỗi trang viết – Một sắc xuân</h2>
+      <p>Báo tường là nơi hội tụ những suy nghĩ, tình cảm, niềm tự hào và khát vọng cống hiến. Kính mời bạn đọc cùng khám phá các tác phẩm của số báo đặc biệt.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-flower">✿ ✿ ✿</div>
+    <strong>BÁO TƯỜNG ĐIỆN TỬ – KHOA SPQS</strong>
+    <p>Mừng Đảng, mừng Xuân Đinh Mùi 2027</p>
+    <small>© 2027 • Ban Biên tập</small>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <a class="active" href="#home"><span>⌂</span>Trang chủ</a>
+    <a href="#categories"><span>▤</span>Mục lục</a>
+    <a href="#favorites" id="favoritesNav"><span>♡</span>Yêu thích</a>
+    <button id="shareButton"><span>↗</span>Chia sẻ</button>
+    <a href="#about"><span>ⓘ</span>Giới thiệu</a>
+  </nav>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <input id="searchInput" type="search" placeholder="Tìm bài viết, chuyên mục…">
+    <button id="closeSearch">Đóng</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head"><strong>MỤC LỤC</strong><button id="closeDrawer">×</button></div>
+    <div id="drawerCategories"></div>
+    <a class="admin-link" href="admin.html">⚙ Trang quản trị Ban Biên tập</a>
+  </aside>
+
+  <dialog id="articleDialog" class="article-dialog">
+    <button class="dialog-close" id="closeArticle">×</button>
+    <div id="articleDetail"></div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

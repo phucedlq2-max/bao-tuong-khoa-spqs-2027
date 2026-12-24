@@ -1,0 +1,32 @@
+const cfg=window.APP_CONFIG||{};const cats=[["xa-luan","Xã luận"],["10-su-kien","10 sự kiện tiêu biểu 2026"],["tan-van","Tản văn"],["guong-dien-hinh","Gương điển hình"],["tho","Thơ"],["bai-hat","Bài hát"],["ve","Vè"],["truyen-cuoi","Truyện cười"],["cau-doi","Câu đối"],["loi-hay-y-dep","Lời hay – ý đẹp"],["ban-bien-tap","Ban Biên tập"]];
+const $=s=>document.querySelector(s);let db=null,user=null,rows=[];
+const configured=cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT")&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+if(!configured){$("#setupNotice").hidden=false;$("#loginPanel").hidden=true;}
+else{db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);db.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user)});}
+$("#category").innerHTML=cats.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+$("#loginForm").onsubmit=async e=>{e.preventDefault();$("#loginMessage").textContent="Đang đăng nhập…";const {data,error}=await db.auth.signInWithPassword({email:$("#email").value,password:$("#password").value});if(error){$("#loginMessage").textContent="Không đăng nhập được: "+error.message;return}enter(data.user)};
+async function enter(u){user=u;$("#loginPanel").hidden=true;$("#dashboard").hidden=false;$("#userLabel").textContent="Đang đăng nhập: "+u.email;await refresh();}
+async function refresh(){const {data,error}=await db.from("articles").select("*").order("created_at",{ascending:false});if(error){$("#adminArticles").innerHTML=`<div class="notice">Không tải được dữ liệu: ${error.message}. Kiểm tra quyền tài khoản quản trị.</div>`;return}rows=data||[];$("#adminArticles").innerHTML=rows.length?rows.map(a=>`<div class="admin-row"><div><h3>${esc(a.title)}</h3><p>${esc(cats.find(c=>c[0]===a.category)?.[1]||a.category)} • <span class="status ${a.published?"public":"draft"}">${a.published?"Đã xuất bản":"Bản nháp"}</span></p></div><div><button class="edit-btn" data-edit="${a.id}">Sửa</button><button class="delete-btn" data-delete="${a.id}">Xóa</button></div></div>`).join(""):'<div class="notice">Chưa có bài viết. Chọn “Thêm bài viết” để bắt đầu.</div>';}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function reset(){ $("#articleForm").reset();$("#articleId").value="";$("#content").innerHTML="";$("#editorTitle").textContent="Thêm bài viết";$("#editorPanel").hidden=true;$("#saveMessage").textContent="";}
+$("#newArticle").onclick=()=>{reset();$("#editorPanel").hidden=false;$("#editorPanel").scrollIntoView({behavior:"smooth"})};
+$("#cancelEdit").onclick=reset;
+document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);$("#content").focus()});
+document.querySelectorAll("[data-block]").forEach(b=>b.onclick=()=>{document.execCommand("formatBlock",false,b.dataset.block);$("#content").focus()});
+$("#insertQuote").onclick=()=>{document.execCommand("formatBlock",false,"blockquote");$("#content").focus()};
+async function upload(file,kind){
+ if(!file)return null;
+ const max=kind==="audio"?35*1024*1024:8*1024*1024;
+ if(file.size>max)throw new Error(kind==="audio"?"Tệp audio vượt quá 35 MB.":"Ảnh vượt quá 8 MB.");
+ const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const path=`${kind}/${user.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+ const {error}=await db.storage.from("article-media").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||undefined});
+ if(error)throw error;
+ return db.storage.from("article-media").getPublicUrl(path).data.publicUrl;
+}
+$("#coverUpload").onchange=async e=>{try{const url=await upload(e.target.files[0],"images");if(url)$("#cover").value=url;$("#saveMessage").textContent="Đã tải ảnh bìa lên.";}catch(err){$("#saveMessage").textContent="Lỗi tải ảnh: "+err.message}};
+$("#audioUpload").onchange=async e=>{try{const file=e.target.files[0],url=await upload(file,"audio");if(url){$("#audioUrl").value=url;if(!$("#audioTitle").value)$("#audioTitle").value=file.name;}$("#saveMessage").textContent="Đã tải audio lên.";}catch(err){$("#saveMessage").textContent="Lỗi tải audio: "+err.message}};
+$("#inlineImage").onchange=async e=>{try{const url=await upload(e.target.files[0],"images");if(url){const img=document.createElement("img");img.src=url;img.alt="";img.style.maxWidth="100%";$("#content").append(img);$("#content").focus();}}catch(err){$("#saveMessage").textContent="Lỗi tải ảnh: "+err.message}e.target.value="";};
+$("#articleForm").onsubmit=async e=>{e.preventDefault();const id=$("#articleId").value,html=$("#content").innerHTML.trim();if(!html){$("#saveMessage").textContent="Vui lòng nhập nội dung bài viết.";return;}const payload={title:$("#title").value.trim(),category:$("#category").value,excerpt:$("#excerpt").value.trim(),content:html,cover_url:$("#cover").value.trim()||null,audio_url:$("#audioUrl").value.trim()||null,audio_title:$("#audioTitle").value.trim()||null,published:$("#published").checked,updated_at:new Date().toISOString(),author_id:user.id};$("#saveMessage").textContent="Đang lưu…";const result=id?await db.from("articles").update(payload).eq("id",id):await db.from("articles").insert(payload);if(result.error){$("#saveMessage").textContent="Lỗi: "+result.error.message;return}$("#saveMessage").textContent="Đã lưu bài viết.";reset();await refresh();};
+$("#adminArticles").onclick=async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const a=rows.find(x=>String(x.id)===edit.dataset.edit);if(!a)return;$("#articleId").value=a.id;$("#title").value=a.title;$("#category").value=a.category;$("#excerpt").value=a.excerpt||"";$("#content").innerHTML=a.content||"";$("#cover").value=a.cover_url||"";$("#audioUrl").value=a.audio_url||"";$("#audioTitle").value=a.audio_title||"";$("#published").checked=!!a.published;$("#editorTitle").textContent="Chỉnh sửa bài viết";$("#editorPanel").hidden=false;$("#editorPanel").scrollIntoView({behavior:"smooth"});}if(del){const a=rows.find(x=>String(x.id)===del.dataset.delete);if(!a||!confirm(`Bạn chắc chắn muốn xóa bài “${a.title}”?`))return;const {error}=await db.from("articles").delete().eq("id",a.id);if(error)alert("Không xóa được: "+error.message);else await refresh();}};
+$("#logout").onclick=async()=>{await db.auth.signOut();location.reload();};
