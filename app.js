@@ -50,10 +50,8 @@ async function loadArticles(){
 }
 function openArticle(id){
  const a=articles.find(x=>String(x.id)===String(id));if(!a)return;
- $("#articleDetail").innerHTML=`<div class="article-detail"><p class="meta">${safeText(catName(a.category))} • ${new Date(a.created_at||Date.now()).toLocaleDateString("vi-VN")}</p><h1>${safeText(a.title)}</h1>${a.cover_url?`<img src="${safeText(a.cover_url)}" alt="">`:""}<p><strong>${safeText(a.excerpt||"")}</strong></p>${a.audio_url?`<section class="audio-reader"><strong>🎧 Nghe bài viết</strong><small>${safeText(a.audio_title||"Âm thanh thuyết minh bài viết")}</small><audio controls preload="metadata" src="${safeText(a.audio_url)}">Trình duyệt không hỗ trợ phát âm thanh.</audio><p>Nhấn phát để nghe phần thuyết minh trong khi theo dõi nội dung bài viết.</p></section>`:""}<div class="article-body">${safeArticleHtml(a.content||"")}</div><div class="detail-actions"><button id="favoriteArticle">${favorites.includes(String(a.id))?"♥ Đã lưu":"♡ Lưu yêu thích"}</button><button id="shareArticle">↗ Chia sẻ bài viết</button></div></div>`;
- $("#articleDialog").showModal();
- $("#favoriteArticle").onclick=()=>{const key=String(a.id);favorites=favorites.includes(key)?favorites.filter(x=>x!==key):[...favorites,key];localStorage.setItem("spqs_favorites",JSON.stringify(favorites));$("#favoriteArticle").textContent=favorites.includes(key)?"♥ Đã lưu":"♡ Lưu yêu thích";};
- $("#shareArticle").onclick=()=>share(`${a.title}\n${location.href}`);
+ // Bài viết được mở thành trang độc lập, có URL riêng để chia sẻ và đọc thoải mái.
+ location.href=`article.html?id=${encodeURIComponent(String(a.id))}`;
 }
 async function share(text){if(navigator.share){try{await navigator.share({title:"Báo tường điện tử – Khoa SPQS",text,url:location.href})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert("Đã sao chép nội dung chia sẻ.");}}
 $("#menuToggle").onclick=()=>{$("#drawer").classList.add("open");$("#drawerBackdrop").classList.add("show")};
