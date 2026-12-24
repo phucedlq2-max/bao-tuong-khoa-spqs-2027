@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07532e">
+  <meta name="description" content="Bài viết – Báo tường điện tử Khoa SPQS">
+  <title>Đang tải bài viết – Báo tường điện tử Khoa SPQS</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="article-page.css">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-back" href="index.html">← Trang chủ</a>
+    <a class="reader-brand" href="index.html">BÁO TƯỜNG ĐIỆN TỬ <small>KHOA SPQS</small></a>
+    <button id="readerShareTop" class="reader-share-top" type="button" aria-label="Chia sẻ bài viết">↗</button>
+  </header>
+  <main class="reader-main">
+    <a class="reader-back-inline" href="index.html">← Trở về trang báo</a>
+    <div id="readerStatus" class="reader-status">Đang tải bài viết…</div>
+    <article id="readerArticle" class="reader-article" hidden></article>
+  </main>
+  <footer class="reader-footer">BÁO TƯỜNG ĐIỆN TỬ – KHOA SƯ PHẠM QUÂN SỰ · XUÂN ĐINH MÙI 2027</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="config.js"></script>
+  <script src="article-page.js"></script>
+</body>
+</html>
