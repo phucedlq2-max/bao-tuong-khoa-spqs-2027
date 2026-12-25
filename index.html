@@ -146,7 +146,7 @@
   if (!layer) return;
 
   const isMobile = window.innerWidth < 768;
-  const maxPetals = isMobile ? 12 : 20;
+  const maxPetals = isMobile ? 7 : 12;
 
   function createPetal() {
     if (document.hidden) return;
@@ -165,7 +165,7 @@ petal.innerHTML = `
   >
 `;
 
-    const size = 24 + Math.random() * 20;
+    const size = 42 + Math.random() * 28;
     const duration = 7 + Math.random() * 7;
 petal.style.width = size + 'px';
 petal.style.height = size + 'px';
