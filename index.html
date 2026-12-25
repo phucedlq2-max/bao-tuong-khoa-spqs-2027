@@ -154,11 +154,32 @@
 
     const petal = document.createElement('span');
     petal.className = 'mai-petal';
-    petal.textContent = '🌼';
+    petal.innerHTML = `
+  <svg viewBox="0 0 100 100" width="100%" height="100%"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="maiVang">
+        <stop offset="0%" stop-color="#fff8a6"/>
+        <stop offset="65%" stop-color="#ffd52a"/>
+        <stop offset="100%" stop-color="#e99b00"/>
+      </radialGradient>
+    </defs>
+    <g fill="url(#maiVang)" stroke="#d99500" stroke-width="1">
+      <ellipse cx="50" cy="25" rx="14" ry="23"/>
+      <ellipse cx="50" cy="25" rx="14" ry="23" transform="rotate(72 50 50)"/>
+      <ellipse cx="50" cy="25" rx="14" ry="23" transform="rotate(144 50 50)"/>
+      <ellipse cx="50" cy="25" rx="14" ry="23" transform="rotate(216 50 50)"/>
+      <ellipse cx="50" cy="25" rx="14" ry="23" transform="rotate(288 50 50)"/>
+    </g>
+    <circle cx="50" cy="50" r="7" fill="#e87500"/>
+    <circle cx="50" cy="50" r="3" fill="#fff2a0"/>
+  </svg>
+`;
 
     const size = 12 + Math.random() * 12;
     const duration = 7 + Math.random() * 7;
-
+petal.style.width = size + 'px';
+petal.style.height = size + 'px';
     petal.style.left = Math.random() * 100 + 'vw';
     petal.style.fontSize = size + 'px';
     petal.style.animationDuration = duration + 's';
