@@ -191,5 +191,32 @@ petal.style.height = size + 'px';
 </script>
 <!-- HẾT HIỆU ỨNG CÁNH HOA MAI -->
 
+  <script>
+(function () {
+    const music = document.getElementById('backgroundMusic');
+    if (!music) return;
+
+    music.volume = 0.35;
+
+    function playMusic() {
+        music.play().catch(() => {
+            // Trình duyệt chặn tự phát thì chờ người dùng tương tác.
+            const startMusic = () => {
+                music.play().catch(() => {});
+                document.removeEventListener('click', startMusic);
+                document.removeEventListener('touchstart', startMusic);
+                document.removeEventListener('keydown', startMusic);
+            };
+
+            document.addEventListener('click', startMusic);
+            document.addEventListener('touchstart', startMusic);
+            document.addEventListener('keydown', startMusic);
+        });
+    }
+
+    playMusic();
+})();
+</script>
+
 </body>
 </html>
