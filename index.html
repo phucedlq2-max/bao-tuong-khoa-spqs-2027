@@ -96,5 +96,91 @@
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
+
+<!-- HIỆU ỨNG CÁNH HOA MAI RƠI -->
+<style>
+  #mai-petal-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .mai-petal {
+    position: absolute;
+    top: -35px;
+    color: #ffd21c;
+    font-size: 18px;
+    opacity: 0;
+    text-shadow: 0 1px 3px rgba(120, 80, 0, .25);
+    animation: maiFall linear forwards;
+    will-change: transform, opacity;
+  }
+
+  @keyframes maiFall {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -20px, 0) rotate(0deg);
+    }
+    10% {
+      opacity: .9;
+    }
+    90% {
+      opacity: .85;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift), 105vh, 0) rotate(540deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #mai-petal-layer {
+      display: none;
+    }
+  }
+</style>
+
+<div id="mai-petal-layer" aria-hidden="true"></div>
+
+<script>
+(function () {
+  const layer = document.getElementById('mai-petal-layer');
+  if (!layer) return;
+
+  const isMobile = window.innerWidth < 768;
+  const maxPetals = isMobile ? 12 : 20;
+
+  function createPetal() {
+    if (document.hidden) return;
+    if (layer.childElementCount >= maxPetals) return;
+
+    const petal = document.createElement('span');
+    petal.className = 'mai-petal';
+    petal.textContent = '🌼';
+
+    const size = 12 + Math.random() * 12;
+    const duration = 7 + Math.random() * 7;
+
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.fontSize = size + 'px';
+    petal.style.animationDuration = duration + 's';
+    petal.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+
+    layer.appendChild(petal);
+
+    setTimeout(() => petal.remove(), duration * 1000);
+  }
+
+  for (let i = 0; i < maxPetals; i++) {
+    setTimeout(createPetal, i * 350);
+  }
+
+  setInterval(createPetal, 650);
+})();
+</script>
+<!-- HẾT HIỆU ỨNG CÁNH HOA MAI -->
+
 </body>
 </html>
