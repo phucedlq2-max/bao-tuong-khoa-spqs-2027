@@ -16,13 +16,16 @@ function safeHtml(value=''){
  return source.split('\n').map(line=>`<p>${escapeHtml(line)}</p>`).join('');
 }
 function shareArticle(article) {
-    const url = encodeURIComponent(location.href);
-    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    const shareUrl =
+        `https://fuaxqvivfqeifpbemohk.supabase.co/functions/v1/share-article?id=${encodeURIComponent(article.id)}`;
+
+    const facebookUrl =
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
 
     window.open(
         facebookUrl,
         '_blank',
-        'width=650,height=550,noopener,noreferrer'
+        'width=650,height=550'
     );
 }
 function render(article){
