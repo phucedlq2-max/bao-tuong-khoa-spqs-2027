@@ -238,25 +238,41 @@ body::after {
   opacity: 0.72;
 }
 
+/* ===== TRANG TRI CANH MAI - CANH DAO ===== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 95px;
+    width: 300px;
+    height: 280px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.9;
+}
+
 body::before {
-  left: 0;
-  background-image: url("assets/hoa-mai.png");
-  background-position: left top;
+    left: 0;
+    background-image: url("assets/canh-mai.png");
+    background-position: left top;
 }
 
 body::after {
-  right: 0;
-  background-image: url("assets/nu-mai.png");
-  background-position: right top;
+    right: 0;
+    background-image: url("assets/canh-dao.png");
+    background-position: right top;
 }
 
 @media (max-width: 640px) {
-  body::before,
-  body::after {
-    width: 75px;
-    height: 100px;
-    top: 75px;
-    opacity: 0.45;
-  }
+    body::before,
+    body::after {
+        width: 105px;
+        height: 140px;
+        top: 75px;
+        opacity: 0.65;
+    }
 }
 /* ===== KET THUC TRANG TRI HOA XUAN ===== */
