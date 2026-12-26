@@ -276,3 +276,20 @@ body::after {
     }
 }
 /* ===== KET THUC TRANG TRI HOA XUAN ===== */
+/* FIX TEN BAO TUONG TREN DIEN THOAI */
+@media (max-width: 640px) {
+  .topbar .brand,
+  .topbar .brand:link,
+  .topbar .brand:visited,
+  .topbar .brand:hover,
+  .topbar .brand:active {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    display: block !important;
+    max-width: 220px;
+  }
+}
