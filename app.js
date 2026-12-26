@@ -1,23 +1,25 @@
+
 const categories = [
- ["xa-luan","Xã luận","✒️","Những bài viết chính luận, chủ đề của số báo."],
- ["10-su-kien","10 sự kiện tiêu biểu 2026","📅","Nhìn lại những dấu ấn nổi bật năm 2026."],
- ["tan-van","Tản văn","📖","Những trang viết giàu cảm xúc."],
- ["guong-dien-hinh","Gương điển hình","🎖️","Những tập thể, cá nhân tiêu biểu."],
- ["tho","Thơ","🪶","Những vần thơ về Đảng, mùa xuân và người lính."],
- ["bai-hat","Bài hát","🎵","Âm nhạc và giai điệu mùa xuân."],
- ["ve","Vè","🎋","Góc vè vui tươi, dí dỏm."],
- ["truyen-cuoi","Truyện cười","😄","Tiếng cười trong đời sống quân ngũ."],
- ["cau-doi","Câu đối","🧧","Nét đẹp văn hóa ngày Tết."],
- ["loi-hay-y-dep","Lời hay – ý đẹp","💡","Thông điệp đẹp, câu nói ý nghĩa."],
- ["ban-bien-tap","Ban Biên tập","👥","Thông tin và lời giới thiệu của Ban Biên tập."]
+  ["xa-luan", "Xã luận", "🖋️", "Bài viết chính luận, thể hiện niềm tin, trách nhiệm và khát vọng của cán bộ, giảng viên."],
+  ["10-su-kien", "10 sự kiện tiêu biểu 2026", "🏅", "Nhìn lại 10 dấu ấn nổi bật trong hoạt động của Khoa Sư phạm Quân sự năm 2026."],
+  ["tan-van", "Tản văn", "🌸", "Những trang viết giàu cảm xúc về mùa xuân, mái trường, đồng chí, đồng đội và người lính."],
+  ["guong-dien-hinh", "Gương điển hình", "🌟", "Giới thiệu Người thầy tận tâm, sáng tạo – tấm gương tiêu biểu trong công tác giảng dạy và cống hiến."],
+  ["tho", "Thơ", "📜", "Những vần thơ về Đảng, Bác Hồ, quê hương, đất nước, mái trường và người lính."],
+  ["bai-hat", "Bài hát", "🎼", "Ca khúc Khoa Sư phạm Quân sự vững bước – giai điệu tự hào về truyền thống và khát vọng phát triển của Khoa."],
+  ["ve", "Vè", "🎋", "Những câu vè vui tươi, hóm hỉnh về đời sống công tác và sinh hoạt."],
+  ["truyen-cuoi", "Truyện cười", "😄", "Những câu chuyện dí dỏm, tiếng cười trong sáng nơi mái trường quân đội."],
+  ["cau-doi", "Câu đối", "🧧", "Nét đẹp văn hóa truyền thống, gửi gắm lời chúc và khát vọng đầu xuân."],
+  ["loi-hay-y-dep", "Lời hay – ý đẹp", "💡", "Những thông điệp sâu sắc, bài học ý nghĩa trong cuộc sống và công tác."],
+  ["ban-bien-tap", "Ban Biên tập", "✍️", "Giới thiệu Ban Biên tập và những người góp phần xây dựng số báo đặc biệt."]
 ];
+
 const $ = s => document.querySelector(s);
 const config = window.APP_CONFIG || {};
 let supabaseClient = null;
 let articles = [];
 let favorites = JSON.parse(localStorage.getItem("spqs_favorites") || "[]");
 const demo = [
- {id:"demo-1",title:"Chào mừng bạn đến với Báo tường điện tử Khoa SPQS",category:"xa-luan",excerpt:"Không gian hội tụ những bài viết, sáng tác và tình cảm của cán bộ, giảng viên, học viên Khoa Sư phạm Quân sự.",content:"Đây là nội dung giới thiệu mẫu để Ban Biên tập hình dung cách hiển thị bài viết. Hãy đăng nhập trang quản trị để thay thế bằng bài viết chính thức của số báo.\n\nMỗi trang viết là một sắc màu, mỗi tác phẩm là một tình cảm gửi đến mái trường và đồng đội.",published:true,created_at:new Date().toISOString()},
+ {id:"demo-1",title:"Chào mừng bạn đến với Báo tường điện tử Khoa SPQS",category:"xa-luan",excerpt:"Không gian văn hóa, sáng tạo và tri ân của cán bộ, giảng viên Khoa Sư phạm Quân sự.",content:"Đây là nội dung giới thiệu mẫu để Ban Biên tập hình dung cách hiển thị bài viết. Hãy đăng nhập trang quản trị để thay thế bằng bài viết chính thức của số báo.\n\nMỗi trang viết là một sắc màu, mỗi tác phẩm là một tình cảm gửi đến mái trường và đồng đội.",published:true,created_at:new Date().toISOString()},
  {id:"demo-2",title:"10 sự kiện tiêu biểu năm 2026",category:"10-su-kien",excerpt:"Cùng nhìn lại những dấu ấn đáng nhớ trong năm 2026.",content:"Ban Biên tập sẽ cập nhật nội dung 10 sự kiện tiêu biểu tại đây.",published:true,created_at:new Date().toISOString()},
  {id:"demo-3",title:"Sắc xuân nơi mái trường quân đội",category:"tan-van",excerpt:"Một góc nhìn về mùa xuân, tình đồng chí và niềm tin phía trước.",content:"Bài tản văn mẫu. Ban Biên tập có thể thay thế bằng tác phẩm chính thức.",published:true,created_at:new Date().toISOString()}
 ];
