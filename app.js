@@ -50,10 +50,20 @@ async function loadArticles(){
   if(error) throw error; articles=data||[]; renderArticles();
  }catch(e){console.warn(e);articles=demo;renderArticles();}
 }
-function openArticle(id){
- const a=articles.find(x=>String(x.id)===String(id));if(!a)return;
- // Bài viết được mở thành trang độc lập, có URL riêng để chia sẻ và đọc thoải mái.
- location.href=`article.html?id=${encodeURIComponent(String(a.id))}`;
+function openArticle(id) {
+  const a = articles.find(x => String(x.id) === String(id));
+  if (!a) return;
+
+  const slug = String(a.title || "bai-viet")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  location.href = `article.html?id=${encodeURIComponent(String(a.id))}&title=${encodeURIComponent(slug)}`;
 }
 async function share(text){if(navigator.share){try{await navigator.share({title:"Báo tường điện tử – Khoa SPQS",text,url:location.href})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert("Đã sao chép nội dung chia sẻ.");}}
 $("#menuToggle").onclick=()=>{$("#drawer").classList.add("open");$("#drawerBackdrop").classList.add("show")};
