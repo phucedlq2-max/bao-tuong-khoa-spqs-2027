@@ -15,10 +15,15 @@ function safeHtml(value=''){
  if(window.DOMPurify)return DOMPurify.sanitize(source,{USE_PROFILES:{html:true}});
  return source.split('\n').map(line=>`<p>${escapeHtml(line)}</p>`).join('');
 }
-async function shareArticle(article){
- const url=location.href;const text=`${article.title}\n${url}`;
- if(navigator.share){try{await navigator.share({title:article.title,text,url})}catch(e){}}
- else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Đã sao chép liên kết bài viết.');}
+function shareArticle(article) {
+    const url = encodeURIComponent(location.href);
+    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+
+    window.open(
+        facebookUrl,
+        '_blank',
+        'width=650,height=550,noopener,noreferrer'
+    );
 }
 function render(article){
  document.title=`${article.title} – Báo tường điện tử Khoa SPQS`;
