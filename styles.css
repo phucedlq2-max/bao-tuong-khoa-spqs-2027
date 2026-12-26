@@ -32,3 +32,193 @@
   .audio-reader{padding:14px;margin:18px 0 22px}
   .dialog-close{position:sticky;top:0;z-index:2;float:right}
 }
+
+
+
+/* ===== GIAO DIEN SAC XUAN DINH MUI 2027 ===== */
+
+body {
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(255,255,255,.85), transparent 28%),
+    radial-gradient(ellipse at 92% 32%, rgba(255,220,230,.28), transparent 25%),
+    linear-gradient(135deg, #fbf5e6, #f5ecd5 55%, #fff8eb);
+}
+
+/* Khung dau bao: giu nguyen anh goc */
+.hero {
+  position: relative;
+  border: 0;
+  border-bottom: 5px solid #d9ad45;
+  box-shadow: 0 8px 25px rgba(76, 52, 15, .13);
+  background: #07532e;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Khung loi chao dau xuan */
+.welcome {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e7ca83;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fffdf5, #fff4dc);
+  box-shadow: 0 8px 25px rgba(91, 62, 21, .10);
+  padding: 28px 22px;
+}
+
+.welcome::before,
+.welcome::after {
+  position: absolute;
+  font-size: 42px;
+  opacity: .65;
+  pointer-events: none;
+}
+
+.welcome::before {
+  content: "✿";
+  color: #fff;
+  text-shadow: 1px 1px 3px #d9b75d;
+  left: 15px;
+  top: 8px;
+}
+
+.welcome::after {
+  content: "✿";
+  color: #ef9bb4;
+  right: 18px;
+  bottom: 5px;
+}
+
+.welcome h2,
+.section-heading h2 {
+  color: #07532e;
+}
+
+.welcome .eyebrow {
+  color: #a92128;
+}
+
+/* Tieu de cac khu vuc */
+.section-heading {
+  margin-bottom: 17px;
+}
+
+.section-heading h2 {
+  text-shadow: 0 1px 0 #fff;
+}
+
+.eyebrow {
+  letter-spacing: 2px;
+}
+
+/* The chuyen muc */
+.category-grid {
+  gap: 13px;
+}
+
+.category-card {
+  position: relative;
+  border: 1px solid #e5c477;
+  border-left: 5px solid #0d6a3c;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fffef9, #fff0d2);
+  box-shadow: 0 5px 15px rgba(74, 53, 19, .09);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(74, 53, 19, .15);
+}
+
+.cat-icon {
+  background: linear-gradient(145deg, #fff8df, #eaf2df);
+  border: 1px solid #f0dfb2;
+}
+
+.cat-copy strong {
+  color: #07532e;
+}
+
+/* Khu vuc bai viet */
+.article-card {
+  border: 1px solid #e8d6a9;
+  border-radius: 16px;
+  background: #fffdf7;
+  box-shadow: 0 5px 15px rgba(74, 53, 19, .08);
+}
+
+.editorial-note {
+  border: 2px solid #e8c45f;
+  box-shadow: 0 8px 24px rgba(40, 65, 35, .15);
+}
+
+/* Chan trang */
+.footer {
+  border-top: 4px solid #e9b83e;
+  background: linear-gradient(110deg, #064426, #0d6a3c);
+}
+
+/* Thanh dieu huong */
+.bottom-nav {
+  border: 2px solid #e9bd49;
+  background: linear-gradient(100deg, #064426, #08703d);
+  box-shadow: 0 -5px 22px rgba(20, 44, 29, .20);
+}
+
+/* Hoa dao va mai trang diem hai ben */
+@media (min-width: 900px) {
+  main {
+    position: relative;
+  }
+
+  main::before,
+  main::after {
+    position: absolute;
+    top: 360px;
+    z-index: 0;
+    pointer-events: none;
+    font-size: 58px;
+    opacity: .38;
+  }
+
+  main::before {
+    content: "✿";
+    color: #fff;
+    left: max(12px, calc((100% - 1320px) / 2));
+    text-shadow: 1px 1px 4px #c9a34c;
+  }
+
+  main::after {
+    content: "✿";
+    color: #ed91ad;
+    right: max(12px, calc((100% - 1320px) / 2));
+  }
+}
+
+/* Dieu chinh tren dien thoai */
+@media (max-width: 640px) {
+  .welcome {
+    padding: 23px 14px;
+    border-radius: 16px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .category-grid {
+    gap: 10px;
+  }
+
+  .category-card {
+    border-radius: 13px;
+  }
+}
+
+/* ===== HET GIAO DIEN SAC XUAN ===== */
